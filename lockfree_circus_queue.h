@@ -1,0 +1,87 @@
+#pragma once
+
+#include <atomic>
+#include <cstdint>
+#include <cstdlib>
+#include <type_traits>
+#include <algorithm>
+#include <memory>
+#include <thread>
+#include <chrono>
+
+namespace lockfree_circus {
+
+template<typename T>
+class CircusQueue {
+private:
+    struct Node {
+        std::atomic<T*> data;
+        std::atomic<Node*> next;
+        
+        Node() : data(nullptr), next(nullptr) {}
+    };
+    
+    std::atomic<Node*> head;
+    std::atomic<Node*> tail;
+    
+public:
+    CircusQueue() {
+        Node* dummy = new Node();
+        head.store(dummy);
+        tail.store(dummy);
+    }
+    
+    ~CircusQueue() {
+        while (Node* const old_head = head.load()) {
+            head.store(old_head->next);
+            delete old_head;
+        }
+    }
+    
+    void enqueue(T item) {
+        Node* const new_node = new Node();
+        T* const data = new T(std::move(item));
+        new_node->data.store(data);
+        
+        Node* const prev_tail = tail.exchange(new_node);
+        prev_tail->next.store(new_node);
+    }
+    
+    bool try_dequeue(T& item) {
+        Node* const head_node = head.load();
+        Node* const next = head_node->next.load();
+        
+        if (next == nullptr) {
+            return false;
+        }
+        
+        T* const data = next->data.load();
+        if (data == nullptr) {
+            return false;
+        }
+        
+        item = std::move(*data);
+        delete data;
+        head.store(next);
+        delete head_node;
+        return true;
+    }
+    
+    bool empty() const {
+        Node* const head_node = head.load();
+        Node* const next = head_node->next.load();
+        return next == nullptr;
+    }
+    
+    size_t size_approx() const {
+        size_t count = 0;
+        Node* current = head.load();
+        while (current->next.load() != nullptr) {
+            ++count;
+            current = current->next.load();
+        }
+        return count;
+    }
+};
+
+} // namespace lockfree_circus

@@ -1,0 +1,112 @@
+#include "lockfree_circus_queue.h"
+#include <cassert>
+#include <iostream>
+#include <thread>
+#include <vector>
+
+void test_basic_operations() {
+    lockfree_circus::CircusQueue<int> queue;
+    
+    // Test empty queue
+    assert(queue.empty());
+    assert(queue.size_approx() == 0);
+    
+    // Test enqueue
+    queue.enqueue(42);
+    assert(!queue.empty());
+    assert(queue.size_approx() == 1);
+    
+    // Test dequeue
+    int item;
+    assert(queue.try_dequeue(item));
+    assert(item == 42);
+    assert(queue.empty());
+    
+    // Test failed dequeue
+    assert(!queue.try_dequeue(item));
+    
+    std::cout << "Basic operations test passed!" << std::endl;
+}
+
+void test_multiple_items() {
+    lockfree_circus::CircusQueue<int> queue;
+    
+    // Enqueue multiple items
+    for (int i = 0; i < 10; ++i) {
+        queue.enqueue(i);
+    }
+    
+    assert(queue.size_approx() == 10);
+    
+    // Dequeue all items
+    for (int i = 0; i < 10; ++i) {
+        int item;
+        assert(queue.try_dequeue(item));
+        assert(item == i);
+    }
+    
+    assert(queue.empty());
+    
+    std::cout << "Multiple items test passed!" << std::endl;
+}
+
+void test_concurrent_operations() {
+    lockfree_circus::CircusQueue<int> queue;
+    const int num_threads = 4;
+    const int items_per_thread = 1000;
+    
+    std::vector<std::thread> threads;
+    
+    // Producer threads
+    for (int t = 0; t < num_threads; ++t) {
+        threads.emplace_back([&queue, t, items_per_thread]() {
+            for (int i = 0; i < items_per_thread; ++i) {
+                queue.enqueue(t * items_per_thread + i);
+            }
+        });
+    }
+    
+    // Wait for all producers
+    for (auto& thread : threads) {
+        thread.join();
+    }
+    
+    // Verify all items were enqueued
+    assert(queue.size_approx() == num_threads * items_per_thread);
+    
+    // Consumer threads
+    threads.clear();
+    std::atomic<int> total_dequeued{0};
+    
+    for (int t = 0; t < num_threads; ++t) {
+        threads.emplace_back([&queue, &total_dequeued, items_per_thread]() {
+            int local_count = 0;
+            int item;
+            while (local_count < items_per_thread && queue.try_dequeue(item)) {
+                ++local_count;
+                ++total_dequeued;
+            }
+        });
+    }
+    
+    // Wait for all consumers
+    for (auto& thread : threads) {
+        thread.join();
+    }
+    
+    assert(total_dequeued.load() == num_threads * items_per_thread);
+    assert(queue.empty());
+    
+    std::cout << "Concurrent operations test passed!" << std::endl;
+}
+
+int main() {
+    std::cout << "Running LockFree Circus Queue tests..." << std::endl;
+    
+    test_basic_operations();
+    test_multiple_items();
+    test_concurrent_operations();
+    
+    std::cout << "All tests passed!" << std::endl;
+    return 0;
+}
