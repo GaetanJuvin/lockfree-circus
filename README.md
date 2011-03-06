@@ -6,9 +6,10 @@ A high-performance lock-free queue implementation for C++.
 
 - Lock-free concurrent queue implementation
 - Multi-producer, multi-consumer support
-- C++11 compatible
+- C++11 compatible (requires g++ 4.8 or later)
 - Header-only implementation
 - Memory efficient design
+- Platform independent
 
 ## Basic Usage
 
@@ -43,3 +44,7 @@ if (!queue.empty()) {
 ## Thread Safety
 
 This queue is designed to be used concurrently from multiple threads without external synchronization.
+
+## Performance
+
+The queue is optimized for high-throughput scenarios and should provide excellent performance for most use cases.
