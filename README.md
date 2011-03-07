@@ -48,3 +48,7 @@ This queue is designed to be used concurrently from multiple threads without ext
 ## Performance
 
 The queue is optimized for high-throughput scenarios and should provide excellent performance for most use cases.
+
+## Examples
+
+See [samples.md](samples.md) for detailed usage examples including producer-consumer patterns and custom object handling.
