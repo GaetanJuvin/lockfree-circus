@@ -1,0 +1,19 @@
+# Build artifacts
+*.o
+*.exe
+*.out
+*.app
+
+# Benchmark outputs
+benchmarks.log
+*.csv
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

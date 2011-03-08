@@ -1,0 +1,185 @@
+#include "../lockfree_circus_queue.h"
+#include <thread>
+#include <vector>
+#include <chrono>
+#include <iostream>
+#include <atomic>
+#include <mutex>
+#include <queue>
+
+class LockBasedQueue {
+private:
+    std::queue<int> queue;
+    std::mutex mutex;
+    
+public:
+    void enqueue(int item) {
+        std::lock_guard<std::mutex> lock(mutex);
+        queue.push(item);
+    }
+    
+    bool try_dequeue(int& item) {
+        std::lock_guard<std::mutex> lock(mutex);
+        if (queue.empty()) {
+            return false;
+        }
+        item = queue.front();
+        queue.pop();
+        return true;
+    }
+};
+
+void benchmark_enqueue_only(lockfree_circus::CircusQueue<int>& queue, int num_threads, int operations_per_thread) {
+    std::vector<std::thread> threads;
+    std::atomic<bool> start_flag{false};
+    std::atomic<int> ready_count{0};
+    
+    auto start_time = std::chrono::high_resolution_clock::now();
+    
+    for (int t = 0; t < num_threads; ++t) {
+        threads.emplace_back([&, t]() {
+            ready_count++;
+            while (!start_flag.load()) {
+                std::this_thread::yield();
+            }
+            
+            for (int i = 0; i < operations_per_thread; ++i) {
+                queue.enqueue(t * operations_per_thread + i);
+            }
+        });
+    }
+    
+    while (ready_count.load() < num_threads) {
+        std::this_thread::yield();
+    }
+    
+    auto end_time = std::chrono::high_resolution_clock::now();
+    start_flag.store(true);
+    
+    for (auto& thread : threads) {
+        thread.join();
+    }
+    
+    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end_time - start_time);
+    double ops_per_second = (double)(num_threads * operations_per_thread) / duration.count() * 1000000.0;
+    
+    std::cout << "  " << num_threads << " threads: " << ops_per_second / 1000.0 << "k ops/sec/thread" << std::endl;
+}
+
+void benchmark_dequeue_only(lockfree_circus::CircusQueue<int>& queue, int num_threads, int operations_per_thread) {
+    // Pre-fill the queue
+    for (int i = 0; i < num_threads * operations_per_thread; ++i) {
+        queue.enqueue(i);
+    }
+    
+    std::vector<std::thread> threads;
+    std::atomic<bool> start_flag{false};
+    std::atomic<int> ready_count{0};
+    std::atomic<int> total_dequeued{0};
+    
+    auto start_time = std::chrono::high_resolution_clock::now();
+    
+    for (int t = 0; t < num_threads; ++t) {
+        threads.emplace_back([&]() {
+            ready_count++;
+            while (!start_flag.load()) {
+                std::this_thread::yield();
+            }
+            
+            int local_count = 0;
+            int item;
+            while (local_count < operations_per_thread && queue.try_dequeue(item)) {
+                local_count++;
+                total_dequeued++;
+            }
+        });
+    }
+    
+    while (ready_count.load() < num_threads) {
+        std::this_thread::yield();
+    }
+    
+    auto end_time = std::chrono::high_resolution_clock::now();
+    start_flag.store(true);
+    
+    for (auto& thread : threads) {
+        thread.join();
+    }
+    
+    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end_time - start_time);
+    double ops_per_second = (double)total_dequeued.load() / duration.count() * 1000000.0;
+    
+    std::cout << "  " << num_threads << " threads: " << ops_per_second / 1000.0 << "k ops/sec/thread" << std::endl;
+}
+
+void benchmark_lock_based_enqueue(LockBasedQueue& queue, int num_threads, int operations_per_thread) {
+    std::vector<std::thread> threads;
+    std::atomic<bool> start_flag{false};
+    std::atomic<int> ready_count{0};
+    
+    auto start_time = std::chrono::high_resolution_clock::now();
+    
+    for (int t = 0; t < num_threads; ++t) {
+        threads.emplace_back([&, t]() {
+            ready_count++;
+            while (!start_flag.load()) {
+                std::this_thread::yield();
+            }
+            
+            for (int i = 0; i < operations_per_thread; ++i) {
+                queue.enqueue(t * operations_per_thread + i);
+            }
+        });
+    }
+    
+    while (ready_count.load() < num_threads) {
+        std::this_thread::yield();
+    }
+    
+    auto end_time = std::chrono::high_resolution_clock::now();
+    start_flag.store(true);
+    
+    for (auto& thread : threads) {
+        thread.join();
+    }
+    
+    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end_time - start_time);
+    double ops_per_second = (double)(num_threads * operations_per_thread) / duration.count() * 1000000.0;
+    
+    std::cout << "  " << num_threads << " threads: " << ops_per_second / 1000.0 << "k ops/sec/thread" << std::endl;
+}
+
+int main() {
+    const int operations_per_thread = 100000;
+    const std::vector<int> thread_counts = {1, 2, 4, 8, 16, 32};
+    
+    std::cout << "LockFree Circus Queue Benchmarks" << std::endl;
+    std::cout << "=================================" << std::endl;
+    std::cout << std::endl;
+    
+    // Enqueue-only benchmarks
+    std::cout << "Enqueue-only benchmarks:" << std::endl;
+    std::cout << "LockFree Circus Queue:" << std::endl;
+    for (int threads : thread_counts) {
+        lockfree_circus::CircusQueue<int> queue;
+        benchmark_enqueue_only(queue, threads, operations_per_thread);
+    }
+    
+    std::cout << "Lock-based queue:" << std::endl;
+    for (int threads : thread_counts) {
+        LockBasedQueue queue;
+        benchmark_lock_based_enqueue(queue, threads, operations_per_thread);
+    }
+    
+    std::cout << std::endl;
+    
+    // Dequeue-only benchmarks
+    std::cout << "Dequeue-only benchmarks:" << std::endl;
+    std::cout << "LockFree Circus Queue:" << std::endl;
+    for (int threads : thread_counts) {
+        lockfree_circus::CircusQueue<int> queue;
+        benchmark_dequeue_only(queue, threads, operations_per_thread);
+    }
+    
+    return 0;
+}
