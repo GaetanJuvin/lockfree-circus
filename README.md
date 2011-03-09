@@ -63,3 +63,20 @@ make run
 ```
 
 This will generate performance data comparing the lock-free implementation against traditional lock-based queues.
+
+### Building and Running Benchmarks
+
+To build and run the benchmarks:
+
+```bash
+# Build the benchmark executable
+make
+
+# Run benchmarks and generate log
+make run
+
+# Extract data to CSV files for graphing
+make extract
+```
+
+The benchmarks will output performance metrics showing operations per second for different thread counts, allowing you to see the performance characteristics of the lock-free implementation.
