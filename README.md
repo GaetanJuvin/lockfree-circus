@@ -55,14 +55,14 @@ See [samples.md](samples.md) for detailed usage examples including producer-cons
 
 ## Benchmarks
 
-The project includes comprehensive benchmarking tools to measure performance against lock-based alternatives. Run the benchmarks with:
+The project includes comprehensive benchmarking tools to measure performance against `std::queue` with `std::mutex`. Run the benchmarks with:
 
 ```bash
 cd benchmarks
 make run
 ```
 
-This will generate performance data comparing the lock-free implementation against traditional lock-based queues.
+This will generate performance data comparing the lock-free implementation against traditional `std::queue` with `std::mutex`.
 
 ### Building and Running Benchmarks
 
