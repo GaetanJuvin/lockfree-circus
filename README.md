@@ -47,7 +47,7 @@ This queue is designed to be used concurrently from multiple threads without ext
 
 ## Performance
 
-The queue is optimized for high-throughput scenarios and should provide excellent performance for most use cases.
+The queue is optimized for high-throughput scenarios and should provide excellent performance for most use cases. The lock-free design eliminates contention bottlenecks that plague traditional mutex-based implementations.
 
 ## Examples
 
