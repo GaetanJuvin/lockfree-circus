@@ -45,6 +45,13 @@ if (!queue.empty()) {
 
 This queue is designed to be used concurrently from multiple threads without external synchronization.
 
+## Important Caveats
+
+- **Exception Safety**: The implementation is not exception safe. Ensure that constructors and assignment operators of your object types cannot throw exceptions.
+- **Ordering**: Due to the lock-free design, there is no guaranteed ordering between elements enqueued by different threads, even if they enqueue simultaneously.
+- **Memory Management**: The queue handles memory allocation failures gracefully and never throws exceptions itself.
+- **NUMA Awareness**: This implementation is not NUMA-aware and may not scale optimally on NUMA architectures.
+
 ## Performance
 
 The queue is optimized for high-throughput scenarios and should provide excellent performance for most use cases. The lock-free design eliminates contention bottlenecks that plague traditional mutex-based implementations.
