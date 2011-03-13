@@ -32,12 +32,13 @@ def extract(bench, log, data):
             data[threads].append(opsst)
 
     do_extract(bench, 'Lock-based queue')
+    do_extract(bench, 'Simple circular queue')
     do_extract(bench, 'LockFree Circus Queue')
 
 
 def write_csv(data, path):
     with open(path, 'w') as f:
-        f.write('threads,"std::queue + std::mutex","LockFree Circus Queue"\n')
+        f.write('threads,"std::queue + std::mutex","Simple circular queue","LockFree Circus Queue"\n')
         
         for threads in sorted(data.keys()):
             f.write(str(threads))
