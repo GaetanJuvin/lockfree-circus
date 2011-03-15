@@ -228,7 +228,7 @@ void benchmark_circular_enqueue(SimpleCircularQueue& queue, int num_threads, int
 
 int main() {
     const int operations_per_thread = 100000;
-    const std::vector<int> thread_counts = {1, 2, 4, 8, 16, 32};
+    const std::vector<int> thread_counts = {1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64};
     
     std::cout << "LockFree Circus Queue Benchmarks" << std::endl;
     std::cout << "=================================" << std::endl;
