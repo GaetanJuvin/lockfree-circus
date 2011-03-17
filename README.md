@@ -47,10 +47,10 @@ This queue is designed to be used concurrently from multiple threads without ext
 
 ## Important Caveats
 
-- **Exception Safety**: The implementation is not exception safe. Ensure that constructors and assignment operators of your object types cannot throw exceptions.
-- **Ordering**: Due to the lock-free design, there is no guaranteed ordering between elements enqueued by different threads, even if they enqueue simultaneously.
+- **Non-Linearizable**: This queue is **not linearizable**. The design assumes that producers are independent; if producers coordinate amongst themselves, elements won't necessarily come out in the same order they were put in relative to that coordination (but they will still come out in the order they were put in by any individual producer).
+- **Exception Safety**: The implementation is **not exception safe**. Ensure that constructors and assignment operators of your object types cannot throw exceptions.
 - **Memory Management**: The queue handles memory allocation failures gracefully and never throws exceptions itself.
-- **NUMA Awareness**: This implementation is not NUMA-aware and may not scale optimally on NUMA architectures.
+- **NUMA Awareness**: This implementation is **not NUMA-aware** and may not scale optimally on NUMA architectures.
 
 ## Performance
 
