@@ -50,6 +50,8 @@ public:
         }
         
         buffer[current_tail] = item;
+        // Ensure the item is written before updating tail
+        std::atomic_thread_fence(std::memory_order_release);
         tail.store(next_tail);
         return true;
     }
@@ -62,6 +64,8 @@ public:
         }
         
         item = buffer[current_head];
+        // Ensure the item is read before updating head
+        std::atomic_thread_fence(std::memory_order_acquire);
         head.store((current_head + 1) % capacity);
         return true;
     }
