@@ -11,6 +11,13 @@
 
 namespace lockfree_circus {
 
+// Forward declaration for swap function
+template<typename T>
+class CircusQueue;
+
+template<typename T>
+void swap(CircusQueue<T>& a, CircusQueue<T>& b) noexcept;
+
 template<typename T>
 class CircusQueue {
 private:
@@ -83,5 +90,12 @@ public:
         return count;
     }
 };
+
+// Swap function implementation
+template<typename T>
+void swap(CircusQueue<T>& a, CircusQueue<T>& b) noexcept {
+    std::swap(a.head, b.head);
+    std::swap(a.tail, b.tail);
+}
 
 } // namespace lockfree_circus
