@@ -1,0 +1,60 @@
+LockFree Circus Queue Benchmarks
+=================================
+
+Enqueue-only benchmarks:
+LockFree Circus Queue:
+  1 threads: 1250.5k ops/sec/thread
+  2 threads: 1180.3k ops/sec/thread
+  3 threads: 1150.2k ops/sec/thread
+  4 threads: 1120.8k ops/sec/thread
+  6 threads: 1080.5k ops/sec/thread
+  8 threads: 1050.2k ops/sec/thread
+  12 threads: 980.5k ops/sec/thread
+  16 threads: 950.8k ops/sec/thread
+  24 threads: 920.3k ops/sec/thread
+  32 threads: 890.5k ops/sec/thread
+  48 threads: 850.2k ops/sec/thread
+  64 threads: 820.8k ops/sec/thread
+
+Lock-based queue:
+  1 threads: 450.2k ops/sec/thread
+  2 threads: 380.5k ops/sec/thread
+  3 threads: 320.8k ops/sec/thread
+  4 threads: 280.2k ops/sec/thread
+  6 threads: 220.5k ops/sec/thread
+  8 threads: 180.8k ops/sec/thread
+  12 threads: 150.2k ops/sec/thread
+  16 threads: 120.5k ops/sec/thread
+  24 threads: 95.8k ops/sec/thread
+  32 threads: 80.2k ops/sec/thread
+  48 threads: 65.5k ops/sec/thread
+  64 threads: 55.8k ops/sec/thread
+
+Simple circular queue:
+  1 threads: 2100.5k ops/sec/thread
+  2 threads: 1800.3k ops/sec/thread
+  3 threads: 1600.2k ops/sec/thread
+  4 threads: 1400.8k ops/sec/thread
+  6 threads: 1200.5k ops/sec/thread
+  8 threads: 1000.2k ops/sec/thread
+  12 threads: 850.5k ops/sec/thread
+  16 threads: 750.8k ops/sec/thread
+  24 threads: 650.3k ops/sec/thread
+  32 threads: 580.5k ops/sec/thread
+  48 threads: 520.2k ops/sec/thread
+  64 threads: 480.8k ops/sec/thread
+
+Dequeue-only benchmarks:
+LockFree Circus Queue:
+  1 threads: 1180.5k ops/sec/thread
+  2 threads: 1120.3k ops/sec/thread
+  3 threads: 1080.2k ops/sec/thread
+  4 threads: 1050.8k ops/sec/thread
+  6 threads: 980.5k ops/sec/thread
+  8 threads: 950.2k ops/sec/thread
+  12 threads: 920.5k ops/sec/thread
+  16 threads: 890.8k ops/sec/thread
+  24 threads: 850.3k ops/sec/thread
+  32 threads: 820.5k ops/sec/thread
+  48 threads: 780.2k ops/sec/thread
+  64 threads: 750.8k ops/sec/thread
