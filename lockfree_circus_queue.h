@@ -34,13 +34,13 @@ private:
 public:
     CircusQueue() {
         Node* dummy = new Node();
-        head.store(dummy);
-        tail.store(dummy);
+        head.store(dummy, std::memory_order_relaxed);
+        tail.store(dummy, std::memory_order_relaxed);
     }
     
     ~CircusQueue() {
-        while (Node* const old_head = head.load()) {
-            head.store(old_head->next);
+        while (Node* const old_head = head.load(std::memory_order_relaxed)) {
+            head.store(old_head->next.load(std::memory_order_relaxed), std::memory_order_relaxed);
             delete old_head;
         }
     }
