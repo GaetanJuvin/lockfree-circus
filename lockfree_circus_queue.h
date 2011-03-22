@@ -48,28 +48,28 @@ public:
     void enqueue(T item) {
         Node* const new_node = new Node();
         T* const data = new T(std::move(item));
-        new_node->data.store(data);
+        new_node->data.store(data, std::memory_order_relaxed);
         
-        Node* const prev_tail = tail.exchange(new_node);
-        prev_tail->next.store(new_node);
+        Node* const prev_tail = tail.exchange(new_node, std::memory_order_acq_rel);
+        prev_tail->next.store(new_node, std::memory_order_release);
     }
     
     bool try_dequeue(T& item) {
-        Node* const head_node = head.load();
-        Node* const next = head_node->next.load();
+        Node* const head_node = head.load(std::memory_order_acquire);
+        Node* const next = head_node->next.load(std::memory_order_acquire);
         
         if (next == nullptr) {
             return false;
         }
         
-        T* const data = next->data.load();
+        T* const data = next->data.load(std::memory_order_acquire);
         if (data == nullptr) {
             return false;
         }
         
         item = std::move(*data);
         delete data;
-        head.store(next);
+        head.store(next, std::memory_order_release);
         delete head_node;
         return true;
     }
