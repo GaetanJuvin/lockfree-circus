@@ -46,8 +46,18 @@ public:
     }
     
     void enqueue(T item) {
-        Node* const new_node = new Node();
-        T* const data = new T(std::move(item));
+        Node* const new_node = new(std::nothrow) Node();
+        if (!new_node) {
+            // Handle allocation failure gracefully
+            return;
+        }
+        
+        T* const data = new(std::nothrow) T(std::move(item));
+        if (!data) {
+            delete new_node;
+            return;
+        }
+        
         new_node->data.store(data, std::memory_order_relaxed);
         
         Node* const prev_tail = tail.exchange(new_node, std::memory_order_acq_rel);
