@@ -34,6 +34,22 @@ if (!queue.empty()) {
 }
 ```
 
+## Building
+
+### Using Make
+```bash
+make
+make test
+```
+
+### Using CMake
+```bash
+mkdir build && cd build
+cmake ..
+make
+make test
+```
+
 ## API
 
 - `enqueue(T item)` - Enqueue an item
