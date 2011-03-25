@@ -3,6 +3,7 @@
 #include <iostream>
 #include <thread>
 #include <vector>
+#include <cstddef>
 
 void test_basic_operations() {
     lockfree_circus::CircusQueue<int> queue;
