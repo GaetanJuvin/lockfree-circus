@@ -5,6 +5,13 @@
 #include <vector>
 #include <cstddef>
 
+// Compatibility fix for max_align_t
+#ifdef __GNUC__
+using max_align_t = std::max_align_t;
+#else
+using max_align_t = std::max_align_t;
+#endif
+
 void test_basic_operations() {
     lockfree_circus::CircusQueue<int> queue;
     
