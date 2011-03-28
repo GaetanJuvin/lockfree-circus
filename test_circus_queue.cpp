@@ -58,6 +58,21 @@ void test_multiple_items() {
     std::cout << "Multiple items test passed!" << std::endl;
 }
 
+void test_memory_alignment() {
+    lockfree_circus::CircusQueue<max_align_t> queue;
+    
+    // Test that the queue can handle properly aligned types
+    max_align_t item1, item2;
+    queue.enqueue(item1);
+    queue.enqueue(item2);
+    
+    max_align_t result;
+    assert(queue.try_dequeue(result));
+    assert(queue.try_dequeue(result));
+    
+    std::cout << "Memory alignment test passed!" << std::endl;
+}
+
 void test_concurrent_operations() {
     lockfree_circus::CircusQueue<int> queue;
     const int num_threads = 4;
@@ -113,6 +128,7 @@ int main() {
     
     test_basic_operations();
     test_multiple_items();
+    test_memory_alignment();
     test_concurrent_operations();
     
     std::cout << "All tests passed!" << std::endl;
