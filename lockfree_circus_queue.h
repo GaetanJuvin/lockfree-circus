@@ -15,6 +15,20 @@
 #include <thread>
 #include <chrono>
 
+// Exception handling macros
+#ifndef LOCKFREE_CIRCUS_EXCEPTIONS_ENABLED
+#if (defined(_MSC_VER) && defined(_CPPUNWIND)) || (defined(__GNUC__) && defined(__EXCEPTIONS)) || (!defined(_MSC_VER) && !defined(__GNUC__))
+#define LOCKFREE_CIRCUS_EXCEPTIONS_ENABLED
+#define LOCKFREE_CIRCUS_TRY try
+#define LOCKFREE_CIRCUS_CATCH(...) catch(__VA_ARGS__)
+#define LOCKFREE_CIRCUS_RETHROW throw
+#else
+#define LOCKFREE_CIRCUS_TRY if (false)
+#define LOCKFREE_CIRCUS_CATCH(...) else if (false)
+#define LOCKFREE_CIRCUS_RETHROW
+#endif
+#endif
+
 namespace lockfree_circus {
 
 // Forward declaration for swap function
