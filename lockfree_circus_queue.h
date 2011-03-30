@@ -6,6 +6,12 @@
 #endif
 #endif
 
+// Suppress sign comparison warnings
+#ifdef __GNUC__
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wsign-compare"
+#endif
+
 #include <atomic>
 #include <cstdint>
 #include <cstdlib>
@@ -129,3 +135,8 @@ void swap(CircusQueue<T>& a, CircusQueue<T>& b) noexcept {
 }
 
 } // namespace lockfree_circus
+
+// Restore warning settings
+#ifdef __GNUC__
+#pragma GCC diagnostic pop
+#endif
