@@ -56,9 +56,10 @@ private:
     
     std::atomic<Node*> head;
     std::atomic<Node*> tail;
+    size_t max_size;
     
 public:
-    CircusQueue() {
+    CircusQueue(size_t max_sz = std::numeric_limits<size_t>::max()) : max_size(max_sz) {
         Node* dummy = new Node();
         head.store(dummy, std::memory_order_relaxed);
         tail.store(dummy, std::memory_order_relaxed);
@@ -71,23 +72,29 @@ public:
         }
     }
     
-    void enqueue(T item) {
+    bool enqueue(T item) {
+        // Check size limit
+        if (size_approx() >= max_size) {
+            return false;
+        }
+        
         Node* const new_node = new(std::nothrow) Node();
         if (!new_node) {
             // Handle allocation failure gracefully
-            return;
+            return false;
         }
         
         T* const data = new(std::nothrow) T(std::move(item));
         if (!data) {
             delete new_node;
-            return;
+            return false;
         }
         
         new_node->data.store(data, std::memory_order_relaxed);
         
         Node* const prev_tail = tail.exchange(new_node, std::memory_order_acq_rel);
         prev_tail->next.store(new_node, std::memory_order_release);
+        return true;
     }
     
     bool try_dequeue(T& item) {
