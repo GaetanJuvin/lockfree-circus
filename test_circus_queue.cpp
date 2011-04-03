@@ -63,14 +63,33 @@ void test_memory_alignment() {
     
     // Test that the queue can handle properly aligned types
     max_align_t item1, item2;
-    queue.enqueue(item1);
-    queue.enqueue(item2);
+    assert(queue.enqueue(item1));
+    assert(queue.enqueue(item2));
     
     max_align_t result;
     assert(queue.try_dequeue(result));
     assert(queue.try_dequeue(result));
     
     std::cout << "Memory alignment test passed!" << std::endl;
+}
+
+void test_size_limit() {
+    lockfree_circus::CircusQueue<int> queue(2); // Limit to 2 items
+    
+    // Test that we can enqueue up to the limit
+    assert(queue.enqueue(1));
+    assert(queue.enqueue(2));
+    
+    // Test that enqueue fails when limit is reached
+    assert(!queue.enqueue(3));
+    
+    // Test that we can dequeue and enqueue again
+    int item;
+    assert(queue.try_dequeue(item));
+    assert(item == 1);
+    assert(queue.enqueue(3));
+    
+    std::cout << "Size limit test passed!" << std::endl;
 }
 
 void test_concurrent_operations() {
@@ -129,6 +148,7 @@ int main() {
     test_basic_operations();
     test_multiple_items();
     test_memory_alignment();
+    test_size_limit();
     test_concurrent_operations();
     
     std::cout << "All tests passed!" << std::endl;
