@@ -36,6 +36,16 @@
 #endif
 
 namespace lockfree_circus {
+namespace details {
+    template<typename T>
+    struct const_numeric_max {
+        static_assert(std::is_integral<T>::value, "const_numeric_max can only be used with integers");
+        
+        static const T value = std::numeric_limits<T>::is_signed
+            ? (static_cast<T>(1) << (sizeof(T) * CHAR_BIT - 1)) - static_cast<T>(1)
+            : static_cast<T>(-1);
+    };
+}
 
 // Forward declaration for swap function
 template<typename T>
