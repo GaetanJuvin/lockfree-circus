@@ -52,10 +52,14 @@ make test
 
 ## API
 
-- `enqueue(T item)` - Enqueue an item
+- `enqueue(T item)` - Enqueue an item (returns false if size limit exceeded)
 - `bool try_dequeue(T& item)` - Try to dequeue an item, returns true if successful
 - `bool empty()` - Check if queue is empty
 - `size_t size_approx()` - Get approximate size of queue
+
+## Thread Management
+
+The queue automatically manages thread-local producer sub-queues. When a thread exits, its associated sub-queue is marked for reuse, preventing memory leaks and performance degradation over time. This makes the queue suitable for use with dynamic thread creation patterns.
 
 ## Thread Safety
 
