@@ -103,7 +103,7 @@ void test_concurrent_operations() {
     for (int t = 0; t < num_threads; ++t) {
         threads.emplace_back([&queue, t, items_per_thread]() {
             for (int i = 0; i < items_per_thread; ++i) {
-                queue.enqueue(t * items_per_thread + i);
+                assert(queue.enqueue(t * items_per_thread + i));
             }
         });
     }
