@@ -107,6 +107,12 @@ public:
         return true;
     }
     
+    // Explicit template instantiation for better compiler compatibility
+    template<typename U>
+    bool enqueue_impl(U&& item) {
+        return enqueue(std::forward<U>(item));
+    }
+    
     bool try_dequeue(T& item) {
         Node* const head_node = head.load(std::memory_order_acquire);
         Node* const next = head_node->next.load(std::memory_order_acquire);
