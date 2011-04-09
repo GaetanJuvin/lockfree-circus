@@ -120,6 +120,12 @@ public:
         return enqueue(std::forward<U>(item));
     }
     
+    // Template method for better clang compatibility
+    template<typename U>
+    bool enqueue_template(U&& item) {
+        return CircusQueue<T>::enqueue(std::forward<U>(item));
+    }
+    
     bool try_dequeue(T& item) {
         Node* const head_node = head.load(std::memory_order_acquire);
         Node* const next = head_node->next.load(std::memory_order_acquire);
