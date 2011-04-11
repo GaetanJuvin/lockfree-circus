@@ -50,6 +50,15 @@ make
 make test
 ```
 
+## Performance Tips
+
+For optimal performance, follow these guidelines:
+
+1. Use the bulk methods when possible
+2. Prefer explicit producer/consumer tokens
+3. Avoid frequent queue size checks
+4. Use appropriate memory ordering for your use case
+
 ## API
 
 - `enqueue(T item)` - Enqueue an item (returns false if size limit exceeded)
