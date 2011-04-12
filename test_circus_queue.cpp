@@ -92,6 +92,32 @@ void test_size_limit() {
     std::cout << "Size limit test passed!" << std::endl;
 }
 
+void test_string_operations() {
+    lockfree_circus::CircusQueue<std::string> queue;
+    
+    // Test string enqueue/dequeue
+    std::string test_string = "Hello, LockFree Circus Queue!";
+    assert(queue.enqueue(test_string));
+    
+    std::string result;
+    assert(queue.try_dequeue(result));
+    assert(result == test_string);
+    
+    // Test multiple strings
+    std::vector<std::string> strings = {"First", "Second", "Third"};
+    for (const auto& str : strings) {
+        assert(queue.enqueue(str));
+    }
+    
+    for (const auto& expected : strings) {
+        std::string actual;
+        assert(queue.try_dequeue(actual));
+        assert(actual == expected);
+    }
+    
+    std::cout << "String operations test passed!" << std::endl;
+}
+
 void test_concurrent_operations() {
     lockfree_circus::CircusQueue<int> queue;
     const int num_threads = 4;
@@ -149,6 +175,7 @@ int main() {
     test_multiple_items();
     test_memory_alignment();
     test_size_limit();
+    test_string_operations();
     test_concurrent_operations();
     
     std::cout << "All tests passed!" << std::endl;
