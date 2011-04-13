@@ -54,12 +54,12 @@ namespace details {
     template<typename T> struct is_trivially_destructible : std::has_trivial_destructor<T> { };
     #endif
     
-    // Thread local support detection
-    #ifndef LOCKFREE_CIRCUS_THREAD_LOCAL_SUPPORTED
-    #if (!defined(_MSC_VER) || _MSC_VER >= 1900) && (!defined(__MINGW32__) && !defined(__MINGW64__) || !defined(__WINPTHREADS_VERSION)) && (!defined(__GNUC__) || __GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8))
-    #define LOCKFREE_CIRCUS_THREAD_LOCAL_SUPPORTED
-    #endif
-    #endif
+    // Thread local support detection - temporarily disabled due to platform issues
+    // #ifndef LOCKFREE_CIRCUS_THREAD_LOCAL_SUPPORTED
+    // #if (!defined(_MSC_VER) || _MSC_VER >= 1900) && (!defined(__MINGW32__) && !defined(__MINGW64__) || !defined(__WINPTHREADS_VERSION)) && (!defined(__GNUC__) || __GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8))
+    // #define LOCKFREE_CIRCUS_THREAD_LOCAL_SUPPORTED
+    // #endif
+    // #endif
 }
 
 // Forward declaration for swap function
