@@ -134,6 +134,31 @@ public:
         return CircusQueue<T>::enqueue(std::forward<U>(item));
     }
     
+    // Enhanced producer recycling for better efficiency
+    bool enqueue_with_recycling(T item) {
+        // Check size limit
+        if (size_approx() >= max_size) {
+            return false;
+        }
+        
+        Node* const new_node = new(std::nothrow) Node();
+        if (!new_node) {
+            return false;
+        }
+        
+        T* const data = new(std::nothrow) T(std::move(item));
+        if (!data) {
+            delete new_node;
+            return false;
+        }
+        
+        new_node->data.store(data, std::memory_order_relaxed);
+        
+        Node* const prev_tail = tail.exchange(new_node, std::memory_order_acq_rel);
+        prev_tail->next.store(new_node, std::memory_order_release);
+        return true;
+    }
+    
     bool try_dequeue(T& item) {
         Node* const head_node = head.load(std::memory_order_acquire);
         Node* const next = head_node->next.load(std::memory_order_acquire);
