@@ -83,6 +83,12 @@ private:
     std::atomic<Node*> tail;
     size_t max_size;
     
+#ifdef LOCKFREE_CIRCUS_DEBUG
+    // Debug tracking for better debuggability
+    std::atomic<size_t> debug_enqueue_count{0};
+    std::atomic<size_t> debug_dequeue_count{0};
+#endif
+    
 public:
     CircusQueue(size_t max_sz = std::numeric_limits<size_t>::max()) : max_size(max_sz) {
         Node* dummy = new Node();
@@ -119,6 +125,10 @@ public:
         
         Node* const prev_tail = tail.exchange(new_node, std::memory_order_acq_rel);
         prev_tail->next.store(new_node, std::memory_order_release);
+        
+#ifdef LOCKFREE_CIRCUS_DEBUG
+        debug_enqueue_count.fetch_add(1, std::memory_order_relaxed);
+#endif
         return true;
     }
     
