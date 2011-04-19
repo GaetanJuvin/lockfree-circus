@@ -184,8 +184,14 @@ public:
         
         item = std::move(*data);
         delete data;
-        head.store(next, std::memory_order_release);
+        
+        // Use acquire-release ordering for better memory consistency
+        head.store(next, std::memory_order_acq_rel);
         delete head_node;
+        
+#ifdef LOCKFREE_CIRCUS_DEBUG
+        debug_dequeue_count.fetch_add(1, std::memory_order_relaxed);
+#endif
         return true;
     }
     
