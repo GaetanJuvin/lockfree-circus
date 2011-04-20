@@ -87,12 +87,61 @@ void test_concurrent_integration() {
     assert(queue.empty());
 }
 
+void test_size_limit_integration() {
+    CircusQueue<int> queue(5); // Small limit for testing
+    
+    // Test that we can enqueue up to the limit
+    for (int i = 0; i < 5; ++i) {
+        assert(queue.enqueue(i));
+    }
+    
+    // Test that enqueue fails when limit is reached
+    assert(!queue.enqueue(99));
+    
+    // Test that we can dequeue and enqueue again
+    int item;
+    assert(queue.try_dequeue(item));
+    assert(item == 0);
+    assert(queue.enqueue(99));
+    
+    // Verify final state
+    assert(queue.size_approx() == 5);
+}
+
+void test_mixed_operations_integration() {
+    CircusQueue<std::string> queue;
+    
+    // Mix of different operations
+    assert(queue.enqueue("first"));
+    assert(queue.enqueue("second"));
+    
+    std::string result;
+    assert(queue.try_dequeue(result));
+    assert(result == "first");
+    
+    assert(queue.enqueue("third"));
+    assert(queue.enqueue("fourth"));
+    
+    assert(queue.try_dequeue(result));
+    assert(result == "second");
+    
+    assert(queue.try_dequeue(result));
+    assert(result == "third");
+    
+    assert(queue.try_dequeue(result));
+    assert(result == "fourth");
+    
+    assert(queue.empty());
+}
+
 int main() {
     std::cout << "Running LockFree Circus Queue integration tests..." << std::endl;
     
     test_basic_integration();
     test_string_integration();
     test_concurrent_integration();
+    test_size_limit_integration();
+    test_mixed_operations_integration();
     
     std::cout << "All integration tests passed!" << std::endl;
     return 0;
