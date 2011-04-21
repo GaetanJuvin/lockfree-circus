@@ -97,9 +97,19 @@ public:
     }
     
     ~CircusQueue() {
-        while (Node* const old_head = head.load(std::memory_order_relaxed)) {
-            head.store(old_head->next.load(std::memory_order_relaxed), std::memory_order_relaxed);
-            delete old_head;
+        // Clean up all nodes in the queue
+        Node* current = head.load(std::memory_order_relaxed);
+        while (current != nullptr) {
+            Node* next = current->next.load(std::memory_order_relaxed);
+            
+            // Clean up data if it exists
+            T* data = current->data.load(std::memory_order_relaxed);
+            if (data != nullptr) {
+                delete data;
+            }
+            
+            delete current;
+            current = next;
         }
     }
     
