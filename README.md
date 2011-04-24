@@ -10,6 +10,7 @@ A high-performance lock-free queue implementation for C++.
 - Header-only implementation
 - Memory efficient design
 - Platform independent
+- Includes blocking version for blocking semantics
 
 ## Basic Usage
 
