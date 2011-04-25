@@ -6,6 +6,7 @@
 
 namespace lockfree_circus {
 
+// Blocking wrapper around the lock-free queue
 template<typename T>
 class BlockingCircusQueue {
 private:
