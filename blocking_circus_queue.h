@@ -21,16 +21,28 @@ public:
     // Blocking enqueue - waits until space is available
     void enqueue(T item) {
         std::unique_lock<std::mutex> lock(mutex);
+        int spin_count = 10000; // Spin before blocking
         while (!queue.enqueue(item)) {
+            if (--spin_count > 0) {
+                // Spin for a while before blocking
+                continue;
+            }
             condition.wait(lock);
+            spin_count = 10000; // Reset spin count
         }
     }
     
     // Blocking dequeue - waits until item is available
     void dequeue(T& item) {
         std::unique_lock<std::mutex> lock(mutex);
+        int spin_count = 10000; // Spin before blocking
         while (!queue.try_dequeue(item)) {
+            if (--spin_count > 0) {
+                // Spin for a while before blocking
+                continue;
+            }
             condition.wait(lock);
+            spin_count = 10000; // Reset spin count
         }
     }
     
