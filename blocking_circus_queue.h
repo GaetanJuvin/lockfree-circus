@@ -3,6 +3,7 @@
 #include "lockfree_circus_queue.h"
 #include <condition_variable>
 #include <mutex>
+#include <memory>
 
 namespace lockfree_circus {
 
@@ -72,6 +73,9 @@ public:
     void notify_all() {
         condition.notify_all();
     }
+    
+    // VS2013 compatibility
+    typedef std::make_signed<std::size_t>::type ssize_t;
 };
 
 } // namespace lockfree_circus
