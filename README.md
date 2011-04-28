@@ -60,6 +60,20 @@ For optimal performance, follow these guidelines:
 3. Avoid frequent queue size checks
 4. Use appropriate memory ordering for your use case
 
+## Queue Sizing
+
+The queue can be initialized with a specific size limit to control memory usage:
+
+```cpp
+// Create queue with size limit of 1000 items
+lockfree_circus::CircusQueue<int> queue(1000);
+
+// Or use the blocking version
+lockfree_circus::BlockingCircusQueue<int> blocking_queue(1000);
+```
+
+When the queue reaches its size limit, `enqueue()` will return `false` instead of allocating more memory.
+
 ## API
 
 - `enqueue(T item)` - Enqueue an item (returns false if size limit exceeded)
