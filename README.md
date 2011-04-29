@@ -60,7 +60,7 @@ For optimal performance, follow these guidelines:
 3. Avoid frequent queue size checks
 4. Use appropriate memory ordering for your use case
 
-## Queue Sizing
+#### Queue Sizing
 
 The queue can be initialized with a specific size limit to control memory usage:
 
