@@ -36,6 +36,13 @@
 #endif
 #endif
 
+// VS2012 doesn't support deleted functions
+#if defined(_MSC_VER) && _MSC_VER <= 1700
+#define LOCKFREE_CIRCUS_DELETE_FUNCTION
+#else
+#define LOCKFREE_CIRCUS_DELETE_FUNCTION =delete
+#endif
+
 namespace lockfree_circus {
 namespace details {
     template<typename T>
