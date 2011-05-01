@@ -37,10 +37,19 @@
 #endif
 
 // VS2012 doesn't support deleted functions
-#if defined(_MSC_VER) && _MSC_VER <= 1700
+#ifndef LOCKFREE_CIRCUS_DELETE_FUNCTION
+#if defined(_MSC_VER) && _MSC_VER < 1800
 #define LOCKFREE_CIRCUS_DELETE_FUNCTION
 #else
 #define LOCKFREE_CIRCUS_DELETE_FUNCTION =delete
+#endif
+#endif
+
+// VS2012 noexcept compatibility
+#if defined(_MSC_VER) && defined(_NOEXCEPT) && _MSC_VER < 1800
+#define LOCKFREE_CIRCUS_NOEXCEPT _NOEXCEPT
+#else
+#define LOCKFREE_CIRCUS_NOEXCEPT noexcept
 #endif
 
 namespace lockfree_circus {
