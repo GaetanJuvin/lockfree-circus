@@ -29,10 +29,12 @@
 #define LOCKFREE_CIRCUS_TRY try
 #define LOCKFREE_CIRCUS_CATCH(...) catch(__VA_ARGS__)
 #define LOCKFREE_CIRCUS_RETHROW throw
+#define LOCKFREE_CIRCUS_THROW(expr) throw (expr)
 #else
 #define LOCKFREE_CIRCUS_TRY if (true)
 #define LOCKFREE_CIRCUS_CATCH(...) else if (false)
 #define LOCKFREE_CIRCUS_RETHROW
+#define LOCKFREE_CIRCUS_THROW(expr)
 #endif
 #endif
 
