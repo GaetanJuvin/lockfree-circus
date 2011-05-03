@@ -91,7 +91,7 @@ This queue is designed to be used concurrently from multiple threads without ext
 
 ## Important Caveats
 
-- **Non-Linearizable**: This queue is **not linearizable**. The design assumes that producers are independent; if producers coordinate amongst themselves, elements won't necessarily come out in the same order they were put in relative to that coordination (but they will still come out in the order they were put in by any individual producer).
+- **Non-Linearizable**: This queue is **not linearizable**. The design assumes that producers are independent; if producers coordinate amongst themselves, elements won't necessarily come out of the queue in the same order they were put in relative to that coordination (but they will still come out in the order they were put in by any individual producer).
 - **Not Sequentially Consistent**: The queue is **not sequentially consistent**; there *is* a happens-before relationship between when an element is put in the queue and when it comes out, but other operations (such as pumping the queue until it's empty) require more thought to get right in all eventualities, because explicit memory ordering may have to be done to get the desired effect.
 - **Exception Safety**: The implementation handles memory allocation failures gracefully and never throws exceptions itself. However, ensure that constructors and assignment operators of your object types cannot throw exceptions.
 - **Memory Management**: The queue handles memory allocation failures gracefully and never throws exceptions itself.
