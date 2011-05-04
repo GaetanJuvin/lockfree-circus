@@ -231,7 +231,7 @@ public:
     
     size_t size_approx() const {
         size_t count = 0;
-        Node* current = head.load();
+        const Node* current = head.load();
         while (current->next.load() != nullptr) {
             ++count;
             current = current->next.load();
