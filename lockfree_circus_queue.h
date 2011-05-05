@@ -65,8 +65,8 @@ namespace details {
             : static_cast<T>(-1);
     };
     
-    // Compatibility for older GCC versions, Apple clang, and FreeBSD clang
-    #if defined(__APPLE__) || defined(__clang__) || !defined(__GNUC__) || __GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)
+    // Compatibility for older GCC versions and clang
+    #if defined(__clang__) || !defined(__GNUC__) || __GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)
     template<typename T> struct is_trivially_destructible : std::is_trivially_destructible<T> { };
     #else
     template<typename T> struct is_trivially_destructible : std::has_trivial_destructor<T> { };
