@@ -56,6 +56,12 @@
 
 namespace lockfree_circus {
 namespace details {
+    // Work around malloc/free being special macros
+    #if defined(malloc) || defined(free)
+    static inline void* WORKAROUND_malloc(size_t size) { return malloc(size); }
+    static inline void WORKAROUND_free(void* ptr) { return free(ptr); }
+    #endif
+    
     template<typename T>
     struct const_numeric_max {
         static_assert(std::is_integral<T>::value, "const_numeric_max can only be used with integers");
