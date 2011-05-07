@@ -178,6 +178,14 @@ public:
         return CircusQueue<T>::enqueue(std::forward<U>(item));
     }
     
+    // Move constructor (not explicit to allow implicit moves)
+    CircusQueue(CircusQueue&& other) LOCKFREE_CIRCUS_NOEXCEPT
+        : head(other.head.load()), tail(other.tail.load()), max_size(other.max_size)
+    {
+        other.head.store(nullptr);
+        other.tail.store(nullptr);
+    }
+    
     // Enhanced producer recycling for better efficiency
     bool enqueue_with_recycling(T item) {
         // Check size limit
