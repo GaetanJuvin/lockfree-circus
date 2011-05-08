@@ -101,6 +101,9 @@ private:
         std::atomic<Node*> next;
         
         Node() : data(nullptr), next(nullptr) {}
+        
+        // Initialize all pointers in constructor
+        Node(T* d, Node* n) : data(d), next(n) {}
     };
     
     std::atomic<Node*> head;
