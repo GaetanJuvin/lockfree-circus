@@ -189,6 +189,20 @@ public:
         other.tail.store(nullptr);
     }
     
+    // Assignment operator
+    CircusQueue& operator=(const CircusQueue& other) {
+        if (this != &other) {
+            // Clear current queue
+            while (!empty()) {
+                T dummy;
+                try_dequeue(dummy);
+            }
+            // Copy max_size
+            max_size = other.max_size;
+        }
+        return *this;
+    }
+    
     // Enhanced producer recycling for better efficiency
     bool enqueue_with_recycling(T item) {
         // Check size limit
