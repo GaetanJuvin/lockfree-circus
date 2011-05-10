@@ -56,6 +56,14 @@
 
 namespace lockfree_circus {
 namespace details {
+    // Thread ID converter for better iOS compatibility
+    template<typename thread_id_t> 
+    struct thread_id_converter {
+        typedef thread_id_t thread_id_numeric_size_t;
+        typedef thread_id_t thread_id_hash_t;
+        static thread_id_hash_t prehash(thread_id_t const& x) { return x; }
+    };
+    
     // Work around malloc/free being special macros
     #if defined(malloc) || defined(free)
     static inline void* WORKAROUND_malloc(size_t size) { return malloc(size); }
