@@ -125,13 +125,16 @@ void test_concurrent_operations() {
     
     std::vector<std::thread> threads;
     
+    // Prevent surrogate call ambiguity
+    auto producer_func = [&queue](int t, int items_per_thread) {
+        for (int i = 0; i < items_per_thread; ++i) {
+            assert(queue.enqueue(t * items_per_thread + i));
+        }
+    };
+    
     // Producer threads
     for (int t = 0; t < num_threads; ++t) {
-        threads.emplace_back([&queue, t, items_per_thread]() {
-            for (int i = 0; i < items_per_thread; ++i) {
-                assert(queue.enqueue(t * items_per_thread + i));
-            }
-        });
+        threads.emplace_back(producer_func, t, items_per_thread);
     }
     
     // Wait for all producers
