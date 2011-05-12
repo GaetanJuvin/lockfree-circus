@@ -22,6 +22,11 @@
 #include <chrono>
 #include <climits>
 
+// Apple platform support
+#if defined(__APPLE__)
+#include "TargetConditionals.h"
+#endif
+
 // Exception handling macros
 #ifndef LOCKFREE_CIRCUS_EXCEPTIONS_ENABLED
 #if (defined(_MSC_VER) && defined(_CPPUNWIND)) || (defined(__GNUC__) && defined(__EXCEPTIONS)) || (!defined(_MSC_VER) && !defined(__GNUC__))
