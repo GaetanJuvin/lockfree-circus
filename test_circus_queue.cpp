@@ -171,6 +171,8 @@ void test_concurrent_operations() {
     std::cout << "Concurrent operations test passed!" << std::endl;
 }
 
+// iOS device support
+#if !defined(TARGET_OS_IPHONE)
 int main() {
     std::cout << "Running LockFree Circus Queue tests..." << std::endl;
     
@@ -184,3 +186,4 @@ int main() {
     std::cout << "All tests passed!" << std::endl;
     return 0;
 }
+#endif
