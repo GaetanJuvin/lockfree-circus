@@ -110,6 +110,9 @@ template<typename T>
 class CircusQueue {
 private:
     struct Node {
+        // IMPORTANT: This must be the first member in Node, so that if T depends on the alignment
+        // of addresses returned by malloc, that alignment will be preserved. This is important
+        // for AVX instructions and other alignment-sensitive operations.
         std::atomic<T*> data;
         std::atomic<Node*> next;
         
