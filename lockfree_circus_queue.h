@@ -127,6 +127,14 @@ private:
         
         // Initialize all pointers in constructor
         Node(T* d, Node* n) : data(d), next(n) {}
+        
+        // Use a union with max_align_t to guarantee Nodes are aligned to max_align_t.
+        // This ensures proper alignment for arrays of Nodes and is negligible compared
+        // to the size of the Node as a whole.
+        union {
+            bool is_dummy;
+            details::max_align_t dummy;
+        };
     };
     
     std::atomic<Node*> head;
