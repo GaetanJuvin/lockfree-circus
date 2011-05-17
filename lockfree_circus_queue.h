@@ -130,7 +130,8 @@ private:
         
         // Use a union with max_align_t to guarantee Nodes are aligned to max_align_t.
         // This ensures proper alignment for arrays of Nodes and is negligible compared
-        // to the size of the Node as a whole.
+        // to the size of the Node as a whole. We use a union to force this alignment
+        // without wasting memory when elements are at least 16 bytes large.
         union {
             bool is_dummy;
             details::max_align_t dummy;
