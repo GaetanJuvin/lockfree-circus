@@ -7,6 +7,8 @@
 #include <mutex>
 #include <queue>
 
+// Updated for Boost 1.60 compatibility
+
 class LockBasedQueue {
 private:
     std::queue<int> queue;
