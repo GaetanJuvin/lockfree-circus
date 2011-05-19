@@ -13,6 +13,7 @@
 #endif
 
 #include <atomic>
+#include <cstddef>              // for max_align_t
 #include <cstdint>
 #include <cstdlib>
 #include <type_traits>
