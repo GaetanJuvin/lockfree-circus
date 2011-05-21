@@ -125,7 +125,7 @@ void test_concurrent_operations() {
     
     std::vector<std::thread> threads;
     
-    // Prevent surrogate call ambiguity
+    // Prevent surrogate call ambiguity and check for accidental copying
     auto producer_func = [&queue](int t, int items_per_thread) {
         for (int i = 0; i < items_per_thread; ++i) {
             assert(queue.enqueue(t * items_per_thread + i));
