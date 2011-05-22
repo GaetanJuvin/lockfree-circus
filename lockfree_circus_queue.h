@@ -211,7 +211,7 @@ public:
     // Template method for better clang compatibility
     template<typename U>
     bool enqueue_template(U&& item) {
-        return CircusQueue<T>::enqueue(std::forward<U>(item));
+        return CircusQueue<T>::enqueue(item);
     }
     
     // Move constructor (not explicit to allow implicit moves)
