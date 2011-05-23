@@ -47,6 +47,23 @@ public:
         }
     }
     
+    // Timeout dequeue - waits until item is available or timeout expires
+    bool dequeue(T& item, std::chrono::milliseconds timeout) {
+        std::unique_lock<std::mutex> lock(mutex);
+        int spin_count = 10000; // Spin before blocking
+        while (!queue.try_dequeue(item)) {
+            if (--spin_count > 0) {
+                // Spin for a while before blocking
+                continue;
+            }
+            if (condition.wait_for(lock, timeout) == std::cv_status::timeout) {
+                return false; // Timeout expired
+            }
+            spin_count = 10000; // Reset spin count
+        }
+        return true;
+    }
+    
     // Non-blocking try operations
     bool try_enqueue(T item) {
         std::lock_guard<std::mutex> lock(mutex);
