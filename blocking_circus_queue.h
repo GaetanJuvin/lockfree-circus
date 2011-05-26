@@ -4,6 +4,8 @@
 #include <condition_variable>
 #include <mutex>
 #include <memory>
+#include <chrono>
+#include <cerrno>
 
 namespace lockfree_circus {
 
