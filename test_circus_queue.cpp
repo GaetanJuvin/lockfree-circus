@@ -171,6 +171,33 @@ void test_concurrent_operations() {
     std::cout << "Concurrent operations test passed!" << std::endl;
 }
 
+void test_timed_blocking_operations() {
+    lockfree_circus::BlockingCircusQueue<int> queue;
+    
+    // Test timeout dequeue on empty queue
+    int item;
+    auto start = std::chrono::high_resolution_clock::now();
+    bool result = queue.dequeue(item, std::chrono::milliseconds(100));
+    auto end = std::chrono::high_resolution_clock::now();
+    
+    assert(!result); // Should timeout
+    auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
+    assert(duration.count() >= 90); // Should wait at least 90ms
+    
+    // Test successful dequeue within timeout
+    queue.enqueue(42);
+    start = std::chrono::high_resolution_clock::now();
+    result = queue.dequeue(item, std::chrono::milliseconds(1000));
+    end = std::chrono::high_resolution_clock::now();
+    
+    assert(result); // Should succeed
+    assert(item == 42);
+    auto duration2 = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
+    assert(duration2.count() < 100); // Should be very fast
+    
+    std::cout << "Timed blocking operations test passed!" << std::endl;
+}
+
 // iOS device support
 #if !defined(TARGET_OS_IPHONE)
 int main() {
@@ -182,6 +209,7 @@ int main() {
     test_size_limit();
     test_string_operations();
     test_concurrent_operations();
+    test_timed_blocking_operations();
     
     std::cout << "All tests passed!" << std::endl;
     return 0;
