@@ -6,10 +6,11 @@
 #endif
 #endif
 
-// Suppress sign comparison warnings
+// Suppress sign comparison warnings and strict aliasing warnings
 #ifdef __GNUC__
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wsign-compare"
+#pragma GCC diagnostic ignored "-Wstrict-aliasing"
 #endif
 
 #include <atomic>
