@@ -4,9 +4,13 @@ project(LockFreeCircusQueue)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Compiler-specific options
+# Compiler-specific options (VS 2015 support)
 if(MSVC)
     add_compile_options(/W4 /WX)
+    # VS 2015 specific flags
+    if(MSVC_VERSION GREATER_EQUAL 1900)
+        add_compile_options(/std:c++11)
+    endif()
 else()
     add_compile_options(-Wall -Wextra -Wpedantic -Werror)
 endif()
