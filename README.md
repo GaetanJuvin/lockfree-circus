@@ -10,7 +10,7 @@ A high-performance lock-free queue implementation for C++.
 - Header-only implementation
 - Memory efficient design
 - Platform independent
-- Includes blocking version for blocking semantics
+- Includes blocking version for blocking semantics with timeout support
 
 ## Basic Usage
 
@@ -27,6 +27,25 @@ queue.enqueue(100);
 int item;
 if (queue.try_dequeue(item)) {
     // Process item
+}
+```
+
+## Blocking Usage with Timeouts
+
+```cpp
+#include "blocking_circus_queue.h"
+
+lockfree_circus::BlockingCircusQueue<int> queue;
+
+// Producer
+queue.enqueue(42);
+
+// Consumer with timeout
+int item;
+if (queue.dequeue(item, std::chrono::milliseconds(100))) {
+    // Got item within timeout
+} else {
+    // Timeout expired
 }
 
 // Check if empty
