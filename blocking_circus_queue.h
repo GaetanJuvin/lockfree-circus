@@ -58,7 +58,8 @@ public:
                 // Spin for a while before blocking
                 continue;
             }
-            if (condition.wait_for(lock, timeout) == std::cv_status::timeout) {
+            // Explicit conversion for timeout
+            if (condition.wait_for(lock, static_cast<std::chrono::milliseconds>(timeout)) == std::cv_status::timeout) {
                 return false; // Timeout expired
             }
             spin_count = 10000; // Reset spin count
@@ -75,7 +76,8 @@ public:
                 // Spin for a while before blocking
                 continue;
             }
-            if (condition.wait_for(lock, timeout) == std::cv_status::timeout) {
+            // Explicit conversion for timeout
+            if (condition.wait_for(lock, static_cast<std::chrono::microseconds>(timeout)) == std::cv_status::timeout) {
                 return false; // Timeout expired
             }
             spin_count = 10000; // Reset spin count
@@ -92,7 +94,8 @@ public:
                 // Spin for a while before blocking
                 continue;
             }
-            if (condition.wait_for(lock, timeout) == std::cv_status::timeout) {
+            // Explicit conversion for timeout
+            if (condition.wait_for(lock, static_cast<std::chrono::microseconds>(timeout)) == std::cv_status::timeout) {
                 return false; // Timeout expired
             }
             spin_count = 10000; // Reset spin count
