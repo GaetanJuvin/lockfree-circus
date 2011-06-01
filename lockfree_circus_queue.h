@@ -270,6 +270,7 @@ public:
             return false;
         }
         
+        // Memory barrier on CAS failure for proper ordering
         T* const data = next->data.load(std::memory_order_acquire);
         if (data == nullptr) {
             return false;
