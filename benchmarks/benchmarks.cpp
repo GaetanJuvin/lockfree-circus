@@ -40,6 +40,8 @@ private:
     
 public:
     SimpleCircularQueue(size_t cap = 1024) : capacity(cap) {
+        // Reserve initial capacity to avoid assertion issues
+        buffer.reserve(16384);
         buffer.resize(capacity);
     }
     
