@@ -29,6 +29,11 @@
 #include "TargetConditionals.h"
 #endif
 
+// ARM platform support - don't use thread_local on ARM
+#if defined(__arm__) || defined(_M_ARM) || defined(__aarch64__) || (defined(__APPLE__) && TARGET_OS_IPHONE)
+#define LOCKFREE_CIRCUS_NO_THREAD_LOCAL
+#endif
+
 // Exception handling macros
 #ifndef LOCKFREE_CIRCUS_EXCEPTIONS_ENABLED
 #if (defined(_MSC_VER) && defined(_CPPUNWIND)) || (defined(__GNUC__) && defined(__EXCEPTIONS)) || (!defined(_MSC_VER) && !defined(__GNUC__))
