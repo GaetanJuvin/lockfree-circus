@@ -6,6 +6,7 @@
 #include <memory>
 #include <chrono>
 #include <cerrno>
+#include <ctime>
 
 namespace lockfree_circus {
 
