@@ -82,12 +82,12 @@ namespace details {
     static inline void WORKAROUND_free(void* ptr) { return free(ptr); }
     #endif
     
-    // Cross-platform max_align_t support
-    #ifdef __GNUC__
-    typedef ::max_align_t max_align_t;      // GCC forgot to add it to std:: for a while
-    #else
-    typedef std::max_align_t max_align_t;   // Others (e.g. MSVC) insist it can *only* be accessed via std::
-    #endif
+// Cross-platform max_align_t support - fix for clang
+#if defined(__GNUC__) && !defined(__clang__)
+typedef ::max_align_t max_align_t;      // GCC forgot to add it to std:: for a while
+#else
+typedef std::max_align_t max_align_t;   // Others (e.g. MSVC, clang) insist it can *only* be accessed via std::
+#endif
     
     template<typename T>
     struct const_numeric_max {
