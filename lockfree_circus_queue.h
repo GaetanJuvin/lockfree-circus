@@ -157,6 +157,7 @@ private:
     
 public:
     CircusQueue(size_t max_sz = std::numeric_limits<size_t>::max()) : max_size(max_sz) {
+        // Initialize with dummy node - avoid over-allocation bug
         Node* dummy = new Node();
         head.store(dummy, std::memory_order_relaxed);
         tail.store(dummy, std::memory_order_relaxed);
