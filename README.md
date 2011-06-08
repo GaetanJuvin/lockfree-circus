@@ -93,6 +93,8 @@ lockfree_circus::BlockingCircusQueue<int> blocking_queue(1000);
 
 When the queue reaches its size limit, `enqueue()` will return `false` instead of allocating more memory.
 
+The queue uses a block-based allocation strategy for efficient memory management and performance.
+
 ## API
 
 - `enqueue(T item)` - Enqueue an item (returns false if size limit exceeded)
