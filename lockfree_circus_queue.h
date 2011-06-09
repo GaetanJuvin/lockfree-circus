@@ -229,7 +229,7 @@ public:
         other.tail.store(nullptr);
     }
     
-    // Assignment operator
+    // Assignment operator - fixed missing semicolon
     CircusQueue& operator=(const CircusQueue& other) {
         if (this != &other) {
             // Clear current queue
