@@ -34,10 +34,13 @@
 #define LOCKFREE_CIRCUS_NO_THREAD_LOCAL
 #endif
 
-// Exception handling macros
+// Exception handling macros - allow header inclusion after other queue headers
 #ifndef LOCKFREE_CIRCUS_EXCEPTIONS_ENABLED
 #if (defined(_MSC_VER) && defined(_CPPUNWIND)) || (defined(__GNUC__) && defined(__EXCEPTIONS)) || (!defined(_MSC_VER) && !defined(__GNUC__))
 #define LOCKFREE_CIRCUS_EXCEPTIONS_ENABLED
+#endif
+#endif
+#ifdef LOCKFREE_CIRCUS_EXCEPTIONS_ENABLED
 #define LOCKFREE_CIRCUS_TRY try
 #define LOCKFREE_CIRCUS_CATCH(...) catch(__VA_ARGS__)
 #define LOCKFREE_CIRCUS_RETHROW throw
