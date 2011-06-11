@@ -157,3 +157,7 @@ The benchmarks will output performance metrics showing operations per second for
 ### Sample Results
 
 Sample benchmark results are available in `benchmarks/contrib/benchmarks.local.log`, showing performance comparisons across different thread counts. The lock-free implementation typically shows 2-3x better performance than traditional mutex-based queues, especially under high contention.
+
+## License
+
+This project is dual-licensed under the MIT License and the Boost Software License. See the [LICENSE.md](LICENSE.md) file for details.
