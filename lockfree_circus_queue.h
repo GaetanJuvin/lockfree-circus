@@ -297,6 +297,7 @@ public:
         delete data;
         
         // Use acquire-release ordering for better memory consistency
+        // Android libstdc++ compatibility - avoid 3-argument compare_exchange
         head.store(next, std::memory_order_acq_rel);
         delete head_node;
         
