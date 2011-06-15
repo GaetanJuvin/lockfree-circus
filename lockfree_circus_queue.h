@@ -232,16 +232,16 @@ public:
         other.tail.store(nullptr);
     }
     
-    // Assignment operator - fixed missing semicolon
-    CircusQueue& operator=(const CircusQueue& other) {
-        if (this != &other) {
+    // Assignment operator - fixed missing semicolon and shadowed variable warnings
+    CircusQueue& operator=(const CircusQueue& other_) {
+        if (this != &other_) {
             // Clear current queue
             while (!empty()) {
                 T dummy;
                 try_dequeue(dummy);
             }
             // Copy max_size
-            max_size = other.max_size;
+            max_size = other_.max_size;
         }
         return *this;
     }
