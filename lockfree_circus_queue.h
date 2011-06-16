@@ -280,6 +280,7 @@ public:
         }
         
         // Memory barrier on CAS failure for proper ordering - C++11 compliant
+        // VS2015 compatibility - default initialization to appease compiler
         T* const data = next->data.load(std::memory_order_acquire);
         if (data == nullptr) {
             return false;
