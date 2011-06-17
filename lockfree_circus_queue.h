@@ -273,6 +273,9 @@ public:
     
     bool try_dequeue(T& item) {
         Node* const head_node = head.load(std::memory_order_acquire);
+        if (head_node == nullptr) {
+            return false;  // Safety check for null pointer
+        }
         Node* const next = head_node->next.load(std::memory_order_acquire);
         
         if (next == nullptr) {
