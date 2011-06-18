@@ -126,7 +126,8 @@ void swap(CircusQueue<T>& a, CircusQueue<T>& b) noexcept;
 template<typename T>
 class CircusQueue {
 private:
-    struct Node {
+    // Support super-aligned types with alignas
+    struct alignas(alignof(T)) Node {
         // IMPORTANT: This must be the first member in Node, so that if T depends on the alignment
         // of addresses returned by malloc, that alignment will be preserved. This is important
         // for AVX instructions and other alignment-sensitive operations.
