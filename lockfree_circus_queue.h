@@ -85,6 +85,23 @@ namespace details {
     static inline void WORKAROUND_free(void* ptr) { return free(ptr); }
     #endif
     
+    // Aligned memory allocation functions
+    static inline void* aligned_malloc(size_t size, size_t alignment) {
+        void* res = nullptr;
+        void* ptr = malloc(size + alignment);
+        if (ptr != nullptr) {
+            res = reinterpret_cast<void*>((reinterpret_cast<size_t>(ptr) & ~(size_t(alignment - 1))) + alignment);
+            *(reinterpret_cast<void**>(res) - 1) = ptr;
+        }
+        return res;
+    }
+    
+    static inline void aligned_free(void* ptr) {
+        if (ptr != nullptr) {
+            free(*(reinterpret_cast<void**>(ptr) - 1));
+        }
+    }
+    
 // Cross-platform max_align_t support - fix for clang
 #if defined(__GNUC__) && !defined(__clang__)
 typedef ::max_align_t max_align_t;      // GCC forgot to add it to std:: for a while
