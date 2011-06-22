@@ -85,7 +85,7 @@ namespace details {
     static inline void WORKAROUND_free(void* ptr) { return free(ptr); }
     #endif
     
-    // Aligned memory allocation functions - cleaned up unnecessary structs
+    // Aligned memory allocation functions - cleaned up unnecessary structs, fixed indentation
     static inline void* aligned_malloc(size_t size, size_t alignment) {
         void* res = nullptr;
         void* ptr = malloc(size + alignment);
