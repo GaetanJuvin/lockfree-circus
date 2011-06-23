@@ -34,6 +34,15 @@
 #define LOCKFREE_CIRCUS_NO_THREAD_LOCAL
 #endif
 
+// VS2013 alignas/alignof support
+#if defined(_MSC_VER) && _MSC_VER <= 1800
+#define LOCKFREE_CIRCUS_ALIGNAS(alignment) __declspec(align(alignment))
+#define LOCKFREE_CIRCUS_ALIGNOF(obj) __alignof(obj)
+#else
+#define LOCKFREE_CIRCUS_ALIGNAS(alignment) alignas(alignment)
+#define LOCKFREE_CIRCUS_ALIGNOF(obj) alignof(obj)
+#endif
+
 // Exception handling macros - allow header inclusion after other queue headers
 #ifndef LOCKFREE_CIRCUS_EXCEPTIONS_ENABLED
 #if (defined(_MSC_VER) && defined(_CPPUNWIND)) || (defined(__GNUC__) && defined(__EXCEPTIONS)) || (!defined(_MSC_VER) && !defined(__GNUC__))
@@ -143,8 +152,8 @@ void swap(CircusQueue<T>& a, CircusQueue<T>& b) noexcept;
 template<typename T>
 class CircusQueue {
 private:
-    // Support super-aligned types with alignas - fixed typo
-    struct alignas(alignof(T)) Node {
+    // Support super-aligned types with alignas - fixed typo, VS2013 support
+    struct LOCKFREE_CIRCUS_ALIGNAS(LOCKFREE_CIRCUS_ALIGNOF(T)) Node {
         // IMPORTANT: This must be the first member in Node, so that if T depends on the alignment
         // of addresses returned by malloc, that alignment will be preserved. This is important
         // for AVX instructions and other alignment-sensitive operations.
