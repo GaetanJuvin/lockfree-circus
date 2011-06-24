@@ -111,7 +111,7 @@ namespace details {
         }
     }
     
-// Cross-platform max_align_t support - fix for clang
+// Cross-platform max_align_t support - fix for clang, use details namespace
 #if defined(__GNUC__) && !defined(__clang__)
 typedef ::max_align_t max_align_t;      // GCC forgot to add it to std:: for a while
 #else
