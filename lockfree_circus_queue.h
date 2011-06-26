@@ -242,6 +242,7 @@ public:
         prev_tail->next.store(new_node, std::memory_order_release);
         
 #ifdef LOCKFREE_CIRCUS_DEBUG
+        // Use fetch_add instead of fetch_sub(-1) to avoid MSVC warnings
         debug_enqueue_count.fetch_add(1, std::memory_order_relaxed);
 #endif
         return true;
