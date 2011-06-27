@@ -244,6 +244,7 @@ public:
 #ifdef LOCKFREE_CIRCUS_DEBUG
         // Use fetch_add instead of fetch_sub(-1) to avoid MSVC warnings
         debug_enqueue_count.fetch_add(1, std::memory_order_relaxed);
+        // Fixed missed negative fetch_add in previous commit
 #endif
         return true;
     }
