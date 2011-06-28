@@ -43,6 +43,17 @@
 #define LOCKFREE_CIRCUS_ALIGNOF(obj) alignof(obj)
 #endif
 
+// C++17 if constexpr support
+#ifndef LOCKFREE_CIRCUS_CONSTEXPR_IF
+#if (defined(_MSC_VER) && defined(_HAS_CXX17) && _HAS_CXX17) || __cplusplus > 201402L
+#define LOCKFREE_CIRCUS_CONSTEXPR_IF if constexpr
+#define LOCKFREE_CIRCUS_MAYBE_UNUSED [[maybe_unused]]
+#else
+#define LOCKFREE_CIRCUS_CONSTEXPR_IF if
+#define LOCKFREE_CIRCUS_MAYBE_UNUSED
+#endif
+#endif
+
 // Exception handling macros - allow header inclusion after other queue headers
 #ifndef LOCKFREE_CIRCUS_EXCEPTIONS_ENABLED
 #if (defined(_MSC_VER) && defined(_CPPUNWIND)) || (defined(__GNUC__) && defined(__EXCEPTIONS)) || (!defined(_MSC_VER) && !defined(__GNUC__))
