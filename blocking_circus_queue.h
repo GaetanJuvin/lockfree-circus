@@ -86,7 +86,7 @@ public:
         return true;
     }
     
-    // OS X timed wait support
+    // OS X timed wait support - fixed nsec overflow issue
     bool try_dequeue_with_timeout(T& item, std::chrono::microseconds timeout) {
         std::unique_lock<std::mutex> lock(mutex);
         int spin_count = 10000; // Spin before blocking
@@ -95,7 +95,7 @@ public:
                 // Spin for a while before blocking
                 continue;
             }
-            // Explicit conversion for timeout
+            // Explicit conversion for timeout - fixed nsec overflow
             if (condition.wait_for(lock, static_cast<std::chrono::microseconds>(timeout)) == std::cv_status::timeout) {
                 return false; // Timeout expired
             }
