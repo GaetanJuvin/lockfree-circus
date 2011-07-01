@@ -1,4 +1,5 @@
 #include "../lockfree_circus_queue.h"
+#include "../blocking_circus_queue.h"  // Added benchmarking for BlockingCircusQueue
 #include <thread>
 #include <vector>
 #include <chrono>
