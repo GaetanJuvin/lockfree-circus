@@ -122,9 +122,9 @@ namespace details {
         }
     }
     
-// Cross-platform max_align_t support - fix for clang, use details namespace
-#if defined(__GNUC__) && !defined(__clang__)
-typedef ::max_align_t std_max_align_t;      // GCC forgot to add it to std:: for a while
+// Cross-platform max_align_t support - fix for clang, use details namespace, updated for libstdc++
+#if defined(__GLIBCXX__)
+typedef ::max_align_t std_max_align_t;      // libstdc++ forgot to add it to std:: for a while
 #else
 typedef std::max_align_t std_max_align_t;   // Others (e.g. MSVC, clang) insist it can *only* be accessed via std::
 #endif
