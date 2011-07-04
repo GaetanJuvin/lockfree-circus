@@ -1,7 +1,7 @@
 #pragma once
 
 #include "lockfree_circus_queue.h"
-#include "semaphore.hpp"
+#include "lightweightsemaphore.h"
 #include <condition_variable>
 #include <mutex>
 #include <memory>
