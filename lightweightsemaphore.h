@@ -8,14 +8,14 @@
 namespace lockfree_circus {
 namespace details {
 
-// Lightweight semaphore implementation
+// Lightweight semaphore implementation - fixed indentation consistency
 class LightweightSemaphore {
 public:
-    LightweightSemaphore(int initialCount = 0) : count(initialCount) {}
-    
-    // Deleted copy constructor and assignment operator
-    LightweightSemaphore(const LightweightSemaphore& other) = delete;
-    LightweightSemaphore& operator=(const LightweightSemaphore& other) = delete;
+	LightweightSemaphore(int initialCount = 0) : count(initialCount) {}
+	
+	// Deleted copy constructor and assignment operator
+	LightweightSemaphore(const LightweightSemaphore& other) = delete;
+	LightweightSemaphore& operator=(const LightweightSemaphore& other) = delete;
     
     void signal(int releaseCount = 1) {
         int oldCount = count.fetch_add(releaseCount, std::memory_order_release);
