@@ -1,7 +1,7 @@
 # ©2011-2015 Gaetan Juvin
 
 CXX = g++
-CXXFLAGS = -std=c++11 -Wall -Wextra -O2 -pthread
+CXXFLAGS = -std=c++11 -Wall -Wextra -O2 -pthread  # Changed from -O3 to -O2 for benchmarks
 TARGET = test_circus_queue
 SOURCE = test_circus_queue.cpp
 
