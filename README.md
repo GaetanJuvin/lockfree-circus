@@ -160,6 +160,23 @@ Sample benchmark results are available in `benchmarks/contrib/benchmarks.local.l
 
 There are many academic papers that implement lock-free queues in C++, but usable source code is hard to find, and tests even more so.
 
+## Workaround Wrappers
+
+For users experiencing compilation issues, here are some common workaround wrappers:
+
+```cpp
+// Workaround for older compilers
+#ifdef OLD_COMPILER
+#define LOCKFREE_CIRCUS_CONSTEXPR_IF if
+#define LOCKFREE_CIRCUS_MAYBE_UNUSED
+#endif
+
+// Workaround for missing C++11 features
+#ifndef LOCKFREE_CIRCUS_NOEXCEPT
+#define LOCKFREE_CIRCUS_NOEXCEPT
+#endif
+```
+
 ## License
 
 This project is dual-licensed under the MIT License and the Boost Software License. See the [LICENSE.md](LICENSE.md) file for details.
