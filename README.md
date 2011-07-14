@@ -160,6 +160,10 @@ Sample benchmark results are available in `benchmarks/contrib/benchmarks.local.l
 
 There are many academic papers that implement lock-free queues in C++, but usable source code is hard to find, and tests even more so.
 
+## Dependencies
+
+The blocking queue (`blocking_circus_queue.h`) depends on both `lockfree_circus_queue.h` and `lightweightsemaphore.h`.
+
 ## Workaround Wrappers
 
 For users experiencing compilation issues, here are some common workaround wrappers:
