@@ -96,7 +96,7 @@ public:
                 // Spin for a while before blocking
                 continue;
             }
-            // Explicit conversion for timeout - fixed nsec overflow, silenced OS X warning
+            // Explicit conversion for timeout - fixed nsec overflow, silenced OS X warning, fixed infinite loop
             if (condition.wait_for(lock, static_cast<std::chrono::microseconds>(timeout)) == std::cv_status::timeout) {
                 return false; // Timeout expired
             }
