@@ -54,6 +54,15 @@
 #endif
 #endif
 
+// Compiler-specific likely/unlikely hints - allow co-existence without compile errors
+#if defined(__GNUC__)
+#define LOCKFREE_CIRCUS_LIKELY(x) __builtin_expect((x), true)
+#define LOCKFREE_CIRCUS_UNLIKELY(x) __builtin_expect((x), false)
+#else
+#define LOCKFREE_CIRCUS_LIKELY(x) (x)
+#define LOCKFREE_CIRCUS_UNLIKELY(x) (x)
+#endif
+
 // Exception handling macros - allow header inclusion after other queue headers
 #ifndef LOCKFREE_CIRCUS_EXCEPTIONS_ENABLED
 #if (defined(_MSC_VER) && defined(_CPPUNWIND)) || (defined(__GNUC__) && defined(__EXCEPTIONS)) || (!defined(_MSC_VER) && !defined(__GNUC__))
