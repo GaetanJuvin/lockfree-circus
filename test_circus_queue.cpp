@@ -1,3 +1,7 @@
+// Define macros before including headers to test co-existence
+#define likely MAKE_SURE_LIKELY_MACRO_CAN_PEACEFULLY_COEXIST
+#define unlikely MAKE_SURE_UNLIKELY_MACRO_CAN_PEACEFULLY_COEXIST
+
 #include "lockfree_circus_queue.h"
 #include <cassert>
 #include <iostream>
