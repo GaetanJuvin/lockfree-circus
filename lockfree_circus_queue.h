@@ -180,6 +180,10 @@ void swap(CircusQueue<T>& a, CircusQueue<T>& b) noexcept;
 template<typename T>
 class CircusQueue {
 private:
+    // Forward declarations for MSVC2017 compatibility
+    struct Node;
+    friend struct Node;
+    
     // Support super-aligned types with alignas - fixed typo, VS2013 support
     struct LOCKFREE_CIRCUS_ALIGNAS(LOCKFREE_CIRCUS_ALIGNOF(T)) Node {
         // IMPORTANT: This must be the first member in Node, so that if T depends on the alignment
