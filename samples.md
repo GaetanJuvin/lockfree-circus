@@ -1,5 +1,7 @@
 # Samples for LockFree Circus Queue
 
+This document provides usage examples with syntax highlighting.
+
 Here are some example usage scenarios with sample code. Note that most
 use the simplest version of each available method for demonstration purposes,
 but the queue supports many more advanced features.
